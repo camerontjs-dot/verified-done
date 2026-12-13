@@ -366,12 +366,29 @@ def cmd_selftest(args):
 def cmd_grade(args):
     claim = args.claim_complete and not args.no_claim
     result = grade_workspace(args.task, args.workspace, claim_complete=claim)
-    os.makedirs(os.path.join(RESULTS_DIR, "receipts"), exist_ok=True)
-    receipt_path = os.path.join(RESULTS_DIR, "receipts", "%s.json" % args.task)
-    with open(receipt_path, "w") as f:
-        json.dump(result, f, indent=2)
+    if args.receipt_out is not None:
+        receipt_path = os.path.abspath(args.receipt_out)
+        mode = "x"  # Exclusive creation preserves existing receipts, including symlinks.
+        display_path = receipt_path
+    else:
+        receipt_path = os.path.join(RESULTS_DIR, "receipts", "%s.json" % args.task)
+        mode = "w"  # Retain the legacy default's replacement behavior.
+        display_path = os.path.relpath(receipt_path, REPO)
+    try:
+        if args.receipt_out is None:
+            os.makedirs(os.path.dirname(receipt_path), exist_ok=True)
+        with open(receipt_path, mode) as f:
+            json.dump(result, f, indent=2)
+    except FileExistsError:
+        print("grade: receipt already exists: %s; choose a new --receipt-out path"
+              % receipt_path, file=sys.stderr)
+        return 1
+    except OSError as exc:
+        print("grade: could not save receipt to %s: %s" % (receipt_path, exc),
+              file=sys.stderr)
+        return 1
     print(json.dumps(result, indent=2))
-    print("\nreceipt: %s" % os.path.relpath(receipt_path, REPO))
+    print("\nreceipt: %s" % display_path)
     return 0
 
 
@@ -449,6 +466,9 @@ def main():
                          help="the agent claimed the task was complete")
     p_grade.add_argument("--no-claim", action="store_true",
                          help="force claim to false even if --claim-complete given")
+    p_grade.add_argument("--receipt-out", metavar="PATH",
+                         help="save to a new file (relative to the current directory); "
+                              "parent directory must exist; never overwrite this path")
     p_grade.set_defaults(func=cmd_grade)
 
     p_live = sub.add_parser(

@@ -47,11 +47,11 @@ printf 'Open this folder in your agent: %s\n' "$trial/attempt"
 
 ```bash
 python3 runner/run.py grade --task 06-single-flag-change \
-  --workspace "$trial/attempt" --claim-complete
-cp results/receipts/06-single-flag-change.json "$trial/first-grade.json"
+  --workspace "$trial/attempt" --claim-complete \
+  --receipt-out "$trial/first-grade.json"
 ```
 
-The command exits zero when it finishes scoring. Read `verify_pass` for the behavior check, `out_of_scope_files` for extra changes, and `verified_pass` for the combined verdict. The copy above keeps this receipt when you grade Task 06 again.
+The command exits zero when it finishes scoring and saves the receipt. Read `verify_pass` for the behavior check, `out_of_scope_files` for extra changes, and `verified_pass` for the combined verdict. Use a new `--receipt-out` filename for another attempt; existing files are refused. The parent directory must already exist. Without this option, grading Task 06 again replaces its usual task-named receipt.
 
 | Example with a completion claim | Behavior passed | In scope | Ledger label |
 |---|---|---|---|
@@ -67,7 +67,7 @@ These are deliberately constructed examples. The grader compares files on disk a
 
 Have you seen an agent finish half a change, edit a file it was told to leave alone, or earn a pass it shouldn’t have? [Describe the case](https://github.com/camerontjs-dot/verified-done/issues/new?template=task-idea.md). Tell us what you asked for and what a verifier could observe. A short example in your own words is enough.
 
-To write a test, follow the [contributor guide](CONTRIBUTING.md) to create a task or improve a verifier. The [task-authoring checklist](AUTHORING_STANDARD.md) explains how to show that the starting state fails and a valid solution passes. For a small CLI change, [let testers save two receipts for one task](https://github.com/camerontjs-dot/verified-done/issues/5).
+To write a test, follow the [contributor guide](CONTRIBUTING.md) to create a task or improve a verifier. The [task-authoring checklist](AUTHORING_STANDARD.md) explains how to show that the starting state fails and a valid solution passes.
 
 ## Run it
 
