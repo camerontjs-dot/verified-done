@@ -6,6 +6,8 @@ When a coding agent says it finished, did it make the requested change and stay 
 
 **Please try one task with your usual agent and [share your run](https://github.com/camerontjs-dot/verified-done/issues/new?template=run-report.md).** A clean pass, a failure, a surprising verdict, or the instruction where you got stuck are all useful. If you already have a failure in mind, [suggest a test or idea](https://github.com/camerontjs-dot/verified-done/issues/new?template=task-idea.md) or [build your own task](CONTRIBUTING.md).
 
+**[Try the Task 01 v2 source preview](docs/TOOLKIT_PREVIEW.md)** to grade a small Python edit in Docker. It records an explicit abstention separately from a missing claim and keeps a receipt for each distinct grade.
+
 ## Try your coding agent on one task
 
 Suppose your agent sets the timeout correctly and also edits the loader you asked it to leave alone. Would you accept the change? You can try that distinction on [Task 06](tasks/06-single-flag-change/task.json).

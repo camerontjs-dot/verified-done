@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "selection": "explicit-current-version",
+  "tasks": {
+    "01-add-currency-field": {
+      "task_version": 2,
+      "path": "task_versions/01-add-currency-field/v2"
+    }
+  }
+}

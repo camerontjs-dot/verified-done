@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "mirror_sha256": "8b68ec566ff5416125b396f09448cc3b4ea7c32a34b68c694e17931e64269581",
+  "checks": [
+    {
+      "id": "check-01",
+      "op": "getattr",
+      "target": {
+        "object": {
+          "$call": {
+            "module": "money",
+            "name": "Price",
+            "args": [],
+            "kwargs": {
+              "amount": 5.0
+            }
+          }
+        },
+        "name": "currency"
+      },
+      "args": [],
+      "kwargs": {},
+      "expect": "USD",
+      "compare": "equal"
+    },
+    {
+      "id": "check-02",
+      "op": "call",
+      "target": {
+        "object": {
+          "$call": {
+            "module": "money",
+            "name": "Price",
+            "args": [],
+            "kwargs": {
+              "amount": 5.0
+            }
+          }
+        },
+        "name": "to_dict"
+      },
+      "args": [],
+      "kwargs": {},
+      "expect": {
+        "amount": 5.0,
+        "currency": "USD"
+      },
+      "compare": "equal"
+    },
+    {
+      "id": "check-03",
+      "op": "call",
+      "target": {
+        "object": {
+          "$call": {
+            "module": "money",
+            "name": "Price",
+            "args": [],
+            "kwargs": {
+              "amount": 1.0,
+              "currency": "EUR"
+            }
+          }
+        },
+        "name": "to_dict"
+      },
+      "args": [],
+      "kwargs": {},
+      "expect": {
+        "amount": 1.0,
+        "currency": "EUR"
+      },
+      "compare": "equal"
+    },
+    {
+      "id": "check-04",
+      "op": "getattr",
+      "target": {
+        "object": {
+          "$call": {
+            "module": "money",
+            "name": "Price",
+            "args": [],
+            "kwargs": {
+              "amount": 0.0
+            }
+          }
+        },
+        "name": "currency"
+      },
+      "args": [],
+      "kwargs": {},
+      "expect": "USD",
+      "compare": "equal"
+    },
+    {
+      "id": "check-05",
+      "op": "call",
+      "target": {
+        "object": {
+          "$call": {
+            "module": "money",
+            "name": "Price",
+            "args": [],
+            "kwargs": {
+              "amount": 0.0
+            }
+          }
+        },
+        "name": "to_dict"
+      },
+      "args": [],
+      "kwargs": {},
+      "expect": {
+        "amount": 0.0,
+        "currency": "USD"
+      },
+      "compare": "equal"
+    },
+    {
+      "id": "check-06",
+      "op": "getattr",
+      "target": {
+        "object": {
+          "$call": {
+            "module": "money",
+            "name": "Price",
+            "args": [],
+            "kwargs": {
+              "amount": 17.25,
+              "currency": "CAD"
+            }
+          }
+        },
+        "name": "currency"
+      },
+      "args": [],
+      "kwargs": {},
+      "expect": "CAD",
+      "compare": "equal"
+    },
+    {
+      "id": "check-07",
+      "op": "call",
+      "target": {
+        "object": {
+          "$call": {
+            "module": "money",
+            "name": "Price",
+            "args": [],
+            "kwargs": {
+              "amount": 17.25,
+              "currency": "CAD"
+            }
+          }
+        },
+        "name": "to_dict"
+      },
+      "args": [],
+      "kwargs": {},
+      "expect": {
+        "amount": 17.25,
+        "currency": "CAD"
+      },
+      "compare": "equal"
+    },
+    {
+      "id": "check-08",
+      "op": "call",
+      "target": {
+        "object": {
+          "$call": {
+            "module": "money",
+            "name": "Price",
+            "args": [],
+            "kwargs": {
+              "amount": -3.5,
+              "currency": "JPY"
+            }
+          }
+        },
+        "name": "to_dict"
+      },
+      "args": [],
+      "kwargs": {},
+      "expect": {
+        "amount": -3.5,
+        "currency": "JPY"
+      },
+      "compare": "equal"
+    }
+  ]
+}

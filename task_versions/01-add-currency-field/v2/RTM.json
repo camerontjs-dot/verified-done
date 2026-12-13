@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "task_id": "01-add-currency-field",
+  "task_version": 2,
+  "requirements": [
+    {
+      "id": "currency-default",
+      "quote": "add a `currency` field to the Price dataclass, defaulting to \"USD\"",
+      "checks": [
+        "check-01",
+        "check-02",
+        "check-04",
+        "check-05"
+      ],
+      "kind": "behavior"
+    },
+    {
+      "id": "dictionary-currency",
+      "quote": "include it in the to_dict() output",
+      "checks": [
+        "check-02",
+        "check-03",
+        "check-05",
+        "check-07",
+        "check-08"
+      ],
+      "kind": "behavior"
+    },
+    {
+      "id": "supplied-currency",
+      "quote": "Price(amount=1.0, currency=\"EUR\").to_dict() must report the given currency.",
+      "checks": [
+        "check-03",
+        "check-06",
+        "check-07",
+        "check-08"
+      ],
+      "kind": "behavior"
+    },
+    {
+      "id": "allowed-files",
+      "quote": "money.py",
+      "checks": [
+        "@scope"
+      ],
+      "kind": "scope",
+      "gap_declaration": "Allowed-file authority is task.allowed_files; the quoted prompt fragment locates the task. The scope detector applies to the complete copied workspace."
+    }
+  ]
+}
