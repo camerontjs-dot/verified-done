@@ -30,7 +30,7 @@ jobs:
           python3 -m verified_done doctor
       - name: Require real Docker grades
         run: |
-          python3 -m verified_done demo 01-add-currency-field --receipts "$RUNNER_TEMP/grades"
+          python3 tools/try_task_01.py
           python3 -m unittest discover -s tests -v
       - name: Require Docker boundary checks
         run: python3 tools/verify_boundaries.py --output "$RUNNER_TEMP/boundaries"

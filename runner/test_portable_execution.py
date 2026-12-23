@@ -341,6 +341,9 @@ class PortableDockerExecutionTests(unittest.TestCase):
                 status = docker_backend.backend_status()
                 self.assertFalse(status["ready"])
                 self.assertEqual(status["reason"], "Docker endpoint must resolve to a local Unix socket")
+                with patch.object(docker_backend, "_run") as docker_run:
+                    self.assertEqual(docker_backend.prepare_image()["pull_status"], "blocked")
+                    docker_run.assert_not_called()
 
     def test_unavailable_backend_blocks_without_running_host_canary(self):
         with tempfile.TemporaryDirectory() as tmp:

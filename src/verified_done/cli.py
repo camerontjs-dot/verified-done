@@ -397,7 +397,7 @@ def command_doctor(args) -> int:
     report: dict[str, Any] = {"package_version": __version__, "tasks": len(tasks), "backends": {}}
     docker = run.docker.backend_status()
     report["backends"]["docker"] = docker
-    report["backends"]["docker"]["prepare_command"] = f"docker pull {run.docker.IMAGE_REF}"
+    docker["prepare_command"] = "PYTHONPATH=src python3 -m verified_done prepare"
     if sys.platform == "darwin" or sys.platform.startswith("linux"):
         with tempfile.TemporaryDirectory(prefix="vd-doctor-") as temp:
             root = Path(temp)
@@ -420,7 +420,10 @@ def command_doctor(args) -> int:
     print(json.dumps(report, sort_keys=True, indent=2))
     if not report["ok"]:
         if selected == "docker":
-            print("Remediation: install Docker Engine, then run 'python3 -m verified_done prepare' to download the pinned image.", file=sys.stderr)
+            if docker["reason"] == "pinned Docker image is not prepared locally":
+                print(f"Download the pinned image with {docker['prepare_command']}", file=sys.stderr)
+            else:
+                print(f"{docker['reason']}. Check that a local Linux Docker engine is running.", file=sys.stderr)
         else:
             print("Remediation: install and enable the supported operating-system confinement tool, or select Docker.", file=sys.stderr)
         return EXIT_OPERATIONAL

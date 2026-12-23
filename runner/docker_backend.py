@@ -146,6 +146,9 @@ def backend_status() -> dict:
 
 def prepare_image() -> dict:
     """Explicit opt-in image pull for setup; grade-time execution never pulls."""
+    current = backend_status()
+    if current["endpoint_type"] != "local-unix" or (current["server"] or {}).get("Os") != "linux":
+        return {**current, "pull_status": "blocked"}
     try:
         pulled = _run(["pull", IMAGE_REF], timeout=900)
         status = backend_status()

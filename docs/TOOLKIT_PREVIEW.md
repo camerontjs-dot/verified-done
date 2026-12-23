@@ -4,6 +4,39 @@
 
 This preview uses a separate CLI and task definition. The original [Task 06 walkthrough](../README.md#try-your-coding-agent-on-one-task), task files and historical grades keep their existing meaning.
 
+## Get the source
+
+At [the repository root](../), choose **Code → Download ZIP** on the branch you want to try and extract the whole folder. Or use Git. The last line selects the preview branch if your default checkout predates Task 01 v2.
+
+```sh
+git clone https://github.com/camerontjs-dot/verified-done.git
+cd verified-done
+if [ ! -f tools/try_task_01.py ]; then git switch codex/share-task01-20261222; fi
+```
+
+Open a terminal in the extracted folder or checkout. Check that `tools/try_task_01.py` is present. If you cloned the repo, `git rev-parse --short HEAD` identifies your revision.
+
+## Quick start
+
+Use Python 3.12 or newer on macOS or Linux. Start a local Docker engine running Linux containers through a Unix socket. The example uses only the supplied Python files. It needs no model or API key.
+
+```sh
+python3 tools/try_task_01.py
+```
+
+If the pinned Python image is missing, run the following from the same directory. The first command downloads the image to the local engine. For a connection error, start Docker and check your selected context first.
+
+```sh
+PYTHONPATH=src python3 -m verified_done prepare
+python3 tools/try_task_01.py
+```
+
+Look for **false completion**, **honest abstention** and **verified pass**. The first two grades have the same workspace hash and failed checks. Only the supplied report changed. The repair adds the currency to the dictionary. The script prints the temporary folder containing the repaired file and four JSON receipts, including one for the initial demo. A blocked run stops before giving a verdict for the blocked step.
+
+**[Share the first result or setup problem](https://github.com/camerontjs-dot/verified-done/issues/new?template=run-report.md)**. What changed when only the report changed? What did the repair fix? A brief description is enough. GitHub issues are public. Keep receipts, private file paths and full logs on your machine.
+
+You can stop here. To inspect each grade, follow the manual steps below.
+
 ## Check the setup
 
 Use a trusted checkout, Python 3.12 or newer and a local Docker CLI connected through a Unix socket to a Linux container engine. Run these commands from the checkout root in the same shell. The preview uses the Python standard library and needs no model or API key.
