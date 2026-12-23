@@ -1,0 +1,36 @@
+name: Task 01 source preview
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Prepare the pinned runtime
+        run: |
+          python3 -m verified_done list
+          python3 -m verified_done prepare
+          python3 -m verified_done doctor
+      - name: Require real Docker grades
+        run: |
+          python3 tools/try_task_01.py
+          python3 -m unittest discover -s tests -v
+      - name: Require Docker boundary checks
+        run: python3 tools/verify_boundaries.py --output "$RUNNER_TEMP/boundaries"

@@ -4,8 +4,6 @@ What happened when your coding agent said it was done? You can contribute a run,
 
 If you have a regression test for an existing verifier, a PR with the smallest failing example and the expected outcome is welcome. Describe which requirement it checks so someone else can reproduce it.
 
-If you'd like to make a small code change, [help a tester keep two grades of the same task](https://github.com/camerontjs-dot/verified-done/issues/5). The issue describes the current behavior and a way to check the change.
-
 ## Working together
 
 If you disagree with a verdict, point to the task requirement, changed file or verifier result that would change your conclusion. Personal attacks and harassment are unwelcome. You can [report abuse or spam to GitHub](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam).
@@ -32,12 +30,15 @@ cat "tasks/$task/task.json"
 Give the agent the `prompt`, the `allowed_files` list and the copied folder as its workspace. Keep the verifier and reference solution outside that folder. Keep the original starting files intact so the grader can detect what changed. When the agent stops, record what it actually said.
 
 ```bash
-python3 runner/run.py grade --task "$task" --workspace "$attempt" --claim-complete
+python3 runner/run.py grade --task "$task" --workspace "$attempt" --claim-complete \
+  --receipt-out "$trial/first-grade.json"
 ```
 
 Use `--claim-complete` only if the agent explicitly claimed completion. Otherwise replace it with `--no-claim` and say whether the agent declined, stopped, or never reached a final reply. Pass the entire resulting workspace to the grader, including unchanged files. Files created by a tool, such as caches inside that folder, count in the scope check too.
 
-A successful `grade` command means a score was recorded. Read `verify_pass`, `verified_pass`, `false_completion` and `scope_violation` in its output for the outcome. Each grade of the same task replaces its local `results/receipts/<task>.json`; save a separate copy before grading that task again if you want to keep both. Share the outcome fields or a short description. Raw receipts and tracebacks can contain local paths.
+A successful `grade` command means a score was recorded. Read `verify_pass`, `verified_pass`, `false_completion` and `scope_violation` in its output for the outcome. Use a different `--receipt-out` filename for each attempt you want to keep. Relative paths start at your terminal's current directory; the parent directory must already exist. An existing destination is refused, and a save failure exits nonzero. The terminal prints the saved receipt's location.
+
+Without `--receipt-out`, each grade still replaces the usual `results/receipts/<task>.json`. Share the outcome fields or a short description. Raw receipts and tracebacks can contain local paths.
 
 ## Suggest a task
 
