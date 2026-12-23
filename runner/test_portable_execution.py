@@ -23,8 +23,12 @@ from trusted_grader import compare_packet, observe
 
 def _execute(workspace: Path, runtime: Path, source: str, *, timeout: float = 10) -> dict:
     argv = [sys.executable, "-I", "-B", "-c", source]
-    result = execution.execute(argv, workspace=workspace, runtime=runtime,
-                               timeout=timeout, sandbox="docker")
+    # On Linux, files a probe creates in the bind mount belong to the
+    # container UID. Give each probe a fresh copy, as the real grader does.
+    with tempfile.TemporaryDirectory(prefix="vd-probe-") as temp:
+        attempt = shutil.copytree(workspace, Path(temp) / "workspace", symlinks=True)
+        result = execution.execute(argv, workspace=attempt, runtime=runtime,
+                                   timeout=timeout, sandbox="docker")
     result["boundary_command"] = {"argv_prefix": [Path(sys.executable).name, "-I", "-B", "-c"],
                                   "code_sha256": hashlib.sha256(source.encode()).hexdigest()}
     return result

@@ -41,8 +41,13 @@ def main() -> int:
     digest_path = destination / (report_path.stem + ".sha256")
     with digest_path.open("x", encoding="utf-8") as handle:
         handle.write(digest + "  " + report_path.name + "\n")
-    print(json.dumps({"status": report["status"], "report": str(report_path), "sha256": digest},
-                     sort_keys=True, indent=2))
+    summary = {
+        "status": report["status"],
+        "checks": {check["name"]: check["status"] for check in report["checks"]},
+        "report": str(report_path),
+        "sha256": digest,
+    }
+    print(json.dumps(summary, sort_keys=True, indent=2))
     return 0 if report["status"] == "passed" else 2
 
 
